@@ -194,11 +194,7 @@ def generate_answer(question, documents):
         f"Source {i}:\n{doc.page_content}" for i, doc in enumerate(documents, 1)
     )
 
-    client = OpenAI(
-        base_url=GEMINI_BASE_URL, 
-        api_key=API_KEY, 
-        timeout=REQUEST_TIMEOUT
-    )
+    client = OpenAI(base_url=GEMINI_BASE_URL, api_key=API_KEY, timeout=REQUEST_TIMEOUT)
 
     system_prompt = """
 You are an educational medical reference assistant.
@@ -401,8 +397,6 @@ if not API_KEY:
     st.error("GEMINI_API_KEY is missing. " "Configure it in the .env file.")
     st.stop()
 
-   
-
 
 # Chat message rendering step
 
@@ -447,37 +441,29 @@ def display_message(message):
 
                         st.divider()
 
+
 # User welcome ui
 
 if not st.session_state.messages:
 
-    st.markdown(
-        """
-    <div class="hero">
-
-        <div class="eyebrow">
-            DOCUMENT-GROUNDED INTELLIGENCE
-        </div>
-
-        <h1>
-            Medical knowledge,<br>
-            made accessible.
-        </h1>
-
-        <p>
-            Explore medical reference material
-            through semantic search and
-            context-grounded answers.
-
-            Inspect the original passages
-            behind each response.
-        </p>
-
+    st.html("""
+<div class="hero">
+    <div class="eyebrow">
+        DOCUMENT-GROUNDED INTELLIGENCE
     </div>
-    """,
-        unsafe_allow_html=True,
-    )
-
+    <h1>
+        Medical knowledge,<br>
+        made accessible.
+    </h1>
+    <p>
+        Explore medical reference material through
+        semantic search and context-grounded answers.
+    </p>
+    <p>
+        Inspect the original passages behind each response.
+    </p>
+</div>
+""")
     st.markdown(
         """
     <div class="section-label">
@@ -610,7 +596,7 @@ if question:
 
         st.rerun()
 
-  # error handling step
+    # error handling step
 
     except Exception as error:
 
